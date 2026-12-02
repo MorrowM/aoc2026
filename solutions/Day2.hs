@@ -4,17 +4,17 @@ main :: IO ()
 main = parseAndRun 2 pInput solve1 solve2
 
 colors = "roygbv"
+numColors = length colors
 
-pInput :: Parser [Int]
 pInput = many $ do
   c <- oneOf colors
   Just x <- pure $ elemIndex c colors
-  return x
+  pure x
 
 dist x y
   | x < y = y - x
-  | otherwise = length colors + y - x
+  | otherwise = numColors + y - x
 
 solve1, solve2 :: [Int] -> Int
 solve1 = sum . (zipWith dist <*> tail) . (0 :)
-solve2 = solve1 . sortOn (negate . (`mod` length colors) . pred)
+solve2 = solve1 . sortOn (Down . (`mod` numColors) . subtract 1)
