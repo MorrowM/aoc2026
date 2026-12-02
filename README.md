@@ -1,6 +1,6 @@
-# aoc2021
+# aoc2026
 
-My Advent of Code 2021 solutions. Stop reading if you're avoiding spoilers.
+My Advent of Code 2026 solutions. Stop reading if you're avoiding spoilers.
 
 
 ## Running
