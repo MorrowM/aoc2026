@@ -1,0 +1,60 @@
+cabal-version: 2.4
+name: aoc2026
+version: 0.1.0.0
+author: MorrowM
+maintainer: themorrowm@gmail.com
+
+common solution
+  build-depends:
+    adjunctions,
+    ansi-terminal,
+    aoc2026,
+    base,
+    containers,
+    grid,
+    parsec,
+
+  ghc-options:
+    -Wall
+    -Widentities
+    -Wincomplete-record-updates
+    -Wincomplete-uni-patterns
+    -Wpartial-fields
+    -Wredundant-constraints
+    -fhide-source-paths
+    -Wno-unused-do-bind
+    -Wno-missing-signatures
+    -Wmissing-exported-signatures
+    -Wno-x-partial
+
+  default-extensions:
+    BangPatterns
+    NumericUnderscores
+    TupleSections
+    TypeApplications
+    ViewPatterns
+
+  hs-source-dirs: solutions
+  default-language: GHC2024
+
+library
+  build-depends:
+    ansi-terminal,
+    base,
+    grid,
+    parsec,
+
+  hs-source-dirs: common
+  exposed-modules:
+    Common
+    Common.Grid
+
+  default-language: GHC2024
+
+executable day1
+  import: solution
+  main-is: Day1.hs
+
+executable day2
+  import: solution
+  main-is: Day2.hs
