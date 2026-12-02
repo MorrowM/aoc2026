@@ -1,6 +1,5 @@
 import Common
 import Data.List.NonEmpty qualified as NE
-import Data.Ord
 
 main :: IO ()
 main = parseAndRun 1 pLines solve1 solve2
