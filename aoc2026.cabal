@@ -9,6 +9,7 @@ common solution
     adjunctions,
     ansi-terminal,
     aoc2026,
+    array,
     base,
     containers,
     grid,
@@ -58,3 +59,7 @@ executable day1
 executable day2
   import: solution
   main-is: Day2.hs
+
+executable day3
+  import: solution
+  main-is: Day3.hs
