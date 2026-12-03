@@ -28,9 +28,7 @@ solve2 (m, s) =
     , Set.member (r0, c0) s
     , r1 <- [r0 .. m]
     , c1 <- [c0 + 1 .. m]
-    , let r2 = r0 + c1 - c0
-    , let c2 = c0 + r0 - r1
-    , let r3 = r1 + c1 - c0
-    , let c3 = c1 + r0 - r1
-    , Set.member (r1, c1) s && Set.member (r2, c2) s && Set.member (r3, c3) s
+    , let p2 = (r0 + c1 - c0, c0 + r0 - r1)
+    , let p3 = (r1 + c1 - c0, c1 + r0 - r1)
+    , Set.member (r1, c1) s && Set.member p2 s && Set.member p3 s
     ]
