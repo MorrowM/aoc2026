@@ -1,5 +1,5 @@
 import Common
-import Data.List.NonEmpty qualified as NE
+import Data.Map qualified as Map
 
 main :: IO ()
 main = parseAndRun 1 pLines solve1 solve2
@@ -11,4 +11,4 @@ solve1, solve2 :: [Int] -> Int
 solve1 = solveBoth Down
 solve2 = solveBoth id
 
-solveBoth down = product . map NE.head . take 3 . sortOn (down . length) . NE.group . sort
+solveBoth down = product . map fst . take 3 . sortOn (down . snd) . Map.assocs . Map.fromListWith (+) . map (,1 :: Int)
