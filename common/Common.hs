@@ -29,6 +29,7 @@ module Common (
   middle,
   color,
   chunksOf,
+  untilSame,
 ) where
 
 import Control.Exception
@@ -111,3 +112,6 @@ color c s = do
 
 chunksOf :: Int -> [a] -> [[a]]
 chunksOf n = unfoldr (\case [] -> Nothing; xs -> Just $ splitAt n xs)
+
+untilSame :: (Eq a) => (a -> a) -> a -> a
+untilSame f x = let x' = f x in if x == x' then x else untilSame f x'
